@@ -8,10 +8,10 @@ export const personalInfo = {
   firstName: "Niraj",
   tagline: "Frontend Developer",
   location: "Kolhapur, Maharashtra",
-  email: "nirajkadam@email.com",
-  phone: "+91 XXXXX XXXXX",
+  email: "niraj123kadam@ggmail.com",
+  phone: "+91 8010754100",
   github: "https://github.com/Nirajnnk",
-  linkedin: "https://linkedin.com/in/nirajnnk",
+  linkedin: "https://www.linkedin.com/in/niraj-kadam1150/",
   resumeUrl: "/resume.pdf",
   summary:
     "Passionate Frontend & Java Full Stack Developer with hands-on experience building scalable web applications using React, JavaScript, Spring Boot, REST APIs, and modern UI technologies. Strong understanding of frontend architecture, responsive design, API integration, and clean coding practices. Passionate about creating beautiful user experiences while writing maintainable production-ready code. Seeking opportunities where I can contribute and grow as a Frontend Engineer.",
