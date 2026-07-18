@@ -8,7 +8,7 @@ export const personalInfo = {
   firstName: "Niraj",
   tagline: "Frontend Developer",
   location: "Kolhapur, Maharashtra",
-  email: "niraj123kadam@ggmail.com",
+  email: "niraj123kadam@gmail.com",
   phone: "+91 8010754100",
   github: "https://github.com/Nirajnnk",
   linkedin: "https://www.linkedin.com/in/niraj-kadam1150/",
