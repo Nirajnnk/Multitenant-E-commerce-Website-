@@ -1,6 +1,5 @@
 // ============================================================
-// Navbar Component — sticky, glassmorphism, shrinks on scroll,
-// highlights active section, GitHub + LinkedIn buttons
+// Navbar Component — Notebook B&W theme, sticky, clean symbols
 // ============================================================
 import { useState, useEffect } from 'react';
 import { personalInfo } from '../data/portfolioData';
@@ -53,12 +52,12 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-2 glass shadow-2xl shadow-black/40'
+          ? 'py-2.5 notebook-card shadow-sm'
           : 'py-4 bg-transparent'
       }`}
-      style={scrolled ? { backdropFilter: 'blur(20px)' } : {}}
+      style={{ backgroundColor: scrolled ? 'var(--navbar-bg)' : 'transparent', borderBottom: scrolled ? '2px solid var(--card-border)' : 'none' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -69,25 +68,23 @@ export default function Navbar() {
             onClick={(e) => handleNavClick(e, '#home')}
             className="flex items-center gap-3 group"
           >
-            {/* Circular profile picture placeholder */}
             <div className="relative">
               <div
-                className="w-10 h-10 rounded-full overflow-hidden border-2 animate-pulse-glow"
-                style={{ borderColor: '#3B82F6' }}
+                className="w-10 h-10 rounded-xl overflow-hidden border-2 flex items-center justify-center font-black text-sm"
+                style={{
+                  borderColor: 'var(--card-border)',
+                  backgroundColor: 'var(--accent-color)',
+                  color: 'var(--accent-contrast)',
+                  fontFamily: 'Space Mono, monospace'
+                }}
               >
-                <div
-                  className="w-full h-full flex items-center justify-center text-white font-black text-sm"
-                  style={{ background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)', fontFamily: 'Poppins, sans-serif' }}
-                >
-                  NK
-                </div>
+                NK
               </div>
-              {/* Online indicator */}
-              <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#09090B]" />
+              <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-black" />
             </div>
             <span
-              className="text-lg font-extrabold gradient-text hidden sm:block transition-all group-hover:opacity-80"
-              style={{ fontFamily: 'Poppins, sans-serif' }}
+              className="text-lg font-extrabold hidden sm:block transition-all group-hover:opacity-75"
+              style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--text-color)' }}
             >
               Niraj Kadam
             </span>
@@ -103,19 +100,13 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   onClick={(e) => handleNavClick(e, href)}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
+                  className={`relative px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
                     isActive
-                      ? 'text-white'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-black text-white dark:bg-white dark:text-black font-bold'
+                      : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800'
                   }`}
                   style={{ fontFamily: 'Inter, sans-serif' }}
                 >
-                  {isActive && (
-                    <span
-                      className="absolute inset-0 rounded-lg"
-                      style={{ background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.3)' }}
-                    />
-                  )}
                   <span className="relative z-10">{label}</span>
                 </a>
               );
@@ -129,12 +120,8 @@ export default function Navbar() {
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-neon-blue"
-              style={{
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                fontFamily: 'Manrope, sans-serif',
-              }}
+              className="btn-ink-secondary flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs"
+              style={{ fontFamily: 'Space Mono, monospace' }}
             >
               <GitHubIcon />
               GitHub
@@ -145,11 +132,8 @@ export default function Navbar() {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-neon-blue"
-              style={{
-                background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)',
-                fontFamily: 'Manrope, sans-serif',
-              }}
+              className="btn-ink-primary flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs"
+              style={{ fontFamily: 'Space Mono, monospace' }}
             >
               <LinkedInIcon />
               LinkedIn
@@ -158,7 +142,7 @@ export default function Navbar() {
 
           {/* ── Hamburger (mobile) ─────────────── */}
           <button
-            className="lg:hidden p-2 rounded-lg text-gray-300 hover:text-white transition-colors"
+            className="lg:hidden p-2 rounded-lg text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
           >
@@ -172,11 +156,11 @@ export default function Navbar() {
 
         {/* ── Mobile Menu ─────────────────────── */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-500 ${
+          className={`lg:hidden overflow-hidden transition-all duration-300 ${
             menuOpen ? 'max-h-screen opacity-100 mt-4' : 'max-h-0 opacity-0'
           }`}
         >
-          <div className="glass rounded-2xl p-4 flex flex-col gap-2">
+          <div className="notebook-card p-4 flex flex-col gap-2">
             {NAV_LINKS.map(({ href, label }) => {
               const id = href.replace('#', '');
               const isActive = activeSection === id;
@@ -185,37 +169,35 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   onClick={(e) => handleNavClick(e, href)}
-                  className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
                     isActive
-                      ? 'text-white'
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-black text-white dark:bg-white dark:text-black'
+                      : 'text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800'
                   }`}
-                  style={isActive ? { background: 'rgba(59,130,246,0.15)', color: '#60a5fa' } : {}}
                 >
                   {label}
                 </a>
               );
             })}
-            {/* Mobile social buttons */}
-            <div className="flex gap-3 pt-2 border-t border-white/10 mt-2">
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white"
-                style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}
-              >
-                <GitHubIcon /> GitHub
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white"
-                style={{ background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)' }}
-              >
-                <LinkedInIcon /> LinkedIn
-              </a>
+            <div className="flex flex-col gap-2 pt-2 border-t border-neutral-300 dark:border-neutral-700 mt-2">
+             <div className="flex gap-3">
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 btn-ink-secondary flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm"
+                >
+                  <GitHubIcon /> GitHub
+                </a>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 btn-ink-primary flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm"
+                >
+                  <LinkedInIcon /> LinkedIn
+                </a>
+              </div>
             </div>
           </div>
         </div>

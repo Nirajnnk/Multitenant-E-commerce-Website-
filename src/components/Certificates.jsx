@@ -1,70 +1,58 @@
 // ============================================================
-// Certificates Component — grid of attractive cert cards
+// Certificates Component — Notebook B&W theme, vector symbols, no emojis
 // ============================================================
+import { Award, Code, Database, Lock, Zap, Terminal, CheckCircle2 } from 'lucide-react';
 import { certificates } from '../data/portfolioData';
+
+const CERT_ICONS = {
+  Award: <Award className="w-5 h-5" />,
+  Code: <Code className="w-5 h-5" />,
+  Database: <Database className="w-5 h-5" />,
+  Lock: <Lock className="w-5 h-5" />,
+  Zap: <Zap className="w-5 h-5" />,
+  Terminal: <Terminal className="w-5 h-5" />,
+};
 
 function CertCard({ cert }) {
   return (
     <div
-      className="glass rounded-2xl p-6 group hover:scale-[1.03] transition-all duration-300 hover:shadow-card-hover relative overflow-hidden"
-      style={{ border: `1px solid ${cert.color}20` }}
-      data-hover
+      className="notebook-card p-6 flex flex-col justify-between transition-transform hover:-translate-y-1"
     >
-      {/* Gradient top accent */}
-      <div
-        className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl"
-        style={{ background: cert.color }}
-      />
-
-      {/* Shimmer on hover */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at 50% 0%, ${cert.color}10, transparent 70%)`,
-        }}
-      />
-
-      <div className="relative z-10">
-        {/* Icon */}
+      <div>
+        {/* Header Icon */}
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4"
-          style={{
-            background: `${cert.color}15`,
-            border: `1px solid ${cert.color}30`,
-          }}
+          className="w-10 h-10 rounded-lg flex items-center justify-center bg-neutral-900 text-white dark:bg-white dark:text-black mb-4"
         >
-          {cert.icon}
+          {CERT_ICONS[cert.iconKey] || <Award className="w-5 h-5" />}
         </div>
 
         {/* Title */}
-        <h3 className="text-base font-bold text-white mb-1 leading-snug" style={{ fontFamily: 'Poppins, sans-serif' }}>
+        <h3 className="text-base font-black text-neutral-900 dark:text-neutral-100 mb-1 leading-snug" style={{ fontFamily: 'Poppins, sans-serif' }}>
           {cert.title}
         </h3>
 
         {/* Issuer */}
-        <p className="text-sm font-semibold mb-1" style={{ color: cert.color, fontFamily: 'Inter, sans-serif' }}>
+        <p className="text-xs font-bold font-mono text-neutral-600 dark:text-neutral-400 mb-1 uppercase">
           {cert.issuer}
         </p>
 
         {/* Year */}
-        <p className="text-xs text-gray-500 mb-3" style={{ fontFamily: 'Inter, sans-serif' }}>
-          {cert.year}
+        <p className="text-xs text-neutral-500 font-mono mb-3">
+          Issued {cert.year}
         </p>
 
         {/* Description */}
-        <p className="text-gray-400 text-xs leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <p className="text-neutral-700 dark:text-neutral-300 text-xs leading-relaxed mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
           {cert.description}
         </p>
+      </div>
 
-        {/* Verified badge */}
-        <div className="flex items-center gap-1.5 mt-4">
-          <svg className="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
-          </svg>
-          <span className="text-xs text-emerald-400 font-medium" style={{ fontFamily: 'Manrope, sans-serif' }}>
-            Verified Certificate
-          </span>
-        </div>
+      {/* Verified stamp */}
+      <div className="flex items-center gap-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+        <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 dark:text-neutral-100" />
+        <span className="text-xs font-bold font-mono text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
+          Verified Credential
+        </span>
       </div>
     </div>
   );
@@ -76,21 +64,21 @@ export default function Certificates() {
       <div className="max-w-7xl mx-auto">
 
         {/* Section header */}
-        <div className="text-center mb-16 reveal">
-          <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-3" style={{ fontFamily: 'Manrope, sans-serif' }}>
-            My Credentials
+        <div className="text-center mb-12">
+          <p className="text-xs font-bold uppercase tracking-widest mb-2 font-mono text-neutral-500">
+            [ SECTION 06 ]
           </p>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-white" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Certific<span className="gradient-text">ations</span>
+          <h2 className="text-3xl sm:text-5xl font-black text-neutral-900 dark:text-neutral-50 uppercase tracking-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
+            Certifications
           </h2>
-          <div className="w-20 h-1 mx-auto mt-4 rounded-full" style={{ background: 'linear-gradient(90deg, #3B82F6, #8B5CF6)' }} />
-          <p className="text-gray-400 mt-4 max-w-xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Industry-recognized certifications that validate my expertise across Java, Full Stack, Database, and Security domains.
+          <div className="w-16 h-1 mx-auto mt-3 bg-neutral-900 dark:bg-neutral-100" />
+          <p className="text-neutral-600 dark:text-neutral-400 mt-3 max-w-xl mx-auto text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Industry-recognized credentials in Full Stack Development, Java, SQL Databases, and Cybersecurity.
           </p>
         </div>
 
         {/* Certificates grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {certificates.map((cert) => (
             <CertCard key={cert.id} cert={cert} />
           ))}

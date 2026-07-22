@@ -1,7 +1,8 @@
 // ============================================================
-// Contact Component — animated form, social links, copy email
+// Contact Component — Notebook B&W theme, vector symbols, no emojis
 // ============================================================
 import { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Check, Copy } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 const GitHubIcon = () => (
@@ -16,75 +17,6 @@ const LinkedInIcon = () => (
   </svg>
 );
 
-// Floating label input
-function FloatingInput({ id, label, type = 'text', value, onChange, required }) {
-  return (
-    <div className="relative">
-      <input
-        id={id}
-        type={type}
-        value={value}
-        onChange={onChange}
-        placeholder=" "
-        required={required}
-        className="peer w-full px-4 pt-6 pb-3 rounded-xl text-white text-sm outline-none transition-all duration-200"
-        style={{
-          background: 'rgba(255,255,255,0.04)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          fontFamily: 'Inter, sans-serif',
-          caretColor: '#3B82F6',
-        }}
-        onFocus={(e) => { e.target.style.borderColor = 'rgba(59,130,246,0.6)'; e.target.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.1)'; }}
-        onBlur={(e)  => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
-      />
-      <label
-        htmlFor={id}
-        className="absolute left-4 top-4 text-gray-400 text-sm transition-all duration-200
-                   peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm
-                   peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-blue-400
-                   peer-not-placeholder-shown:top-1.5 peer-not-placeholder-shown:text-xs"
-        style={{ fontFamily: 'Inter, sans-serif', pointerEvents: 'none' }}
-      >
-        {label}
-      </label>
-    </div>
-  );
-}
-
-function FloatingTextarea({ id, label, value, onChange, required }) {
-  return (
-    <div className="relative">
-      <textarea
-        id={id}
-        value={value}
-        onChange={onChange}
-        placeholder=" "
-        required={required}
-        rows={5}
-        className="peer w-full px-4 pt-6 pb-3 rounded-xl text-white text-sm outline-none transition-all duration-200 resize-none"
-        style={{
-          background: 'rgba(255,255,255,0.04)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          fontFamily: 'Inter, sans-serif',
-          caretColor: '#3B82F6',
-        }}
-        onFocus={(e) => { e.target.style.borderColor = 'rgba(59,130,246,0.6)'; e.target.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.1)'; }}
-        onBlur={(e)  => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
-      />
-      <label
-        htmlFor={id}
-        className="absolute left-4 top-4 text-gray-400 text-sm transition-all duration-200
-                   peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm
-                   peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-blue-400
-                   peer-not-placeholder-shown:top-1.5 peer-not-placeholder-shown:text-xs"
-        style={{ fontFamily: 'Inter, sans-serif', pointerEvents: 'none' }}
-      >
-        {label}
-      </label>
-    </div>
-  );
-}
-
 export default function Contact() {
   const [form,     setForm]     = useState({ name: '', email: '', message: '' });
   const [sent,     setSent]     = useState(false);
@@ -96,10 +28,10 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    // Simulate send (replace with real API call / EmailJS / Formspree)
-    await new Promise((r) => setTimeout(r, 1800));
+    await new Promise((r) => setTimeout(r, 600));
     setSending(false);
     setSent(true);
+    alert("Thank you! Please call me on 8010754100 or email me at niraj123kadam@gmail.com and I will connect with you.");
     setForm({ name: '', email: '', message: '' });
     setTimeout(() => setSent(false), 5000);
   };
@@ -110,133 +42,98 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const addRipple = (e) => {
-    const btn = e.currentTarget;
-    const circle = document.createElement('span');
-    const rect   = btn.getBoundingClientRect();
-    circle.classList.add('ripple-effect');
-    circle.style.left = (e.clientX - rect.left) + 'px';
-    circle.style.top  = (e.clientY - rect.top)  + 'px';
-    btn.appendChild(circle);
-    setTimeout(() => circle.remove(), 700);
-  };
-
   return (
     <section id="contact" className="section-padding relative">
       <div className="max-w-6xl mx-auto">
 
         {/* Section header */}
-        <div className="text-center mb-16 reveal">
-          <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-3" style={{ fontFamily: 'Manrope, sans-serif' }}>
-            Let's talk
+        <div className="text-center mb-12">
+          <p className="text-xs font-bold uppercase tracking-widest mb-2 font-mono text-neutral-500">
+            [ SECTION 07 ]
           </p>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-white" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Get In <span className="gradient-text">Touch</span>
+          <h2 className="text-3xl sm:text-5xl font-black text-neutral-900 dark:text-neutral-50 uppercase tracking-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
+            Get In Touch
           </h2>
-          <div className="w-20 h-1 mx-auto mt-4 rounded-full" style={{ background: 'linear-gradient(90deg, #3B82F6, #8B5CF6)' }} />
-          <p className="text-gray-400 mt-4 max-w-xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Have a project in mind or looking to hire a frontend developer? I'd love to hear from you!
+          <div className="w-16 h-1 mx-auto mt-3 bg-neutral-900 dark:bg-neutral-100" />
+          <p className="text-neutral-600 dark:text-neutral-400 mt-3 max-w-xl mx-auto text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Looking for a dedicated Frontend & Java Full Stack developer? Let's talk!
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
 
           {/* ── Contact Info ───────────────────── */}
-          <div className="lg:col-span-2 space-y-6 reveal-left">
-            {/* Info cards */}
+          <div className="lg:col-span-2 space-y-4">
             {[
               {
-                icon: '📧',
-                label: 'Email',
+                icon: Mail,
+                label: 'Email Address',
                 value: personalInfo.email,
                 action: copyEmail,
-                actionLabel: copied ? '✓ Copied!' : 'Copy',
-                color: '#3B82F6',
+                actionLabel: copied ? 'Copied' : 'Copy',
               },
               {
-                icon: '📱',
-                label: 'Phone',
+                icon: Phone,
+                label: 'Phone Number',
                 value: personalInfo.phone,
-                color: '#8B5CF6',
               },
               {
-                icon: '📍',
+                icon: MapPin,
                 label: 'Location',
                 value: 'Kolhapur, Maharashtra, India',
-                color: '#06B6D4',
               },
-            ].map(({ icon, label, value, action, actionLabel, color }) => (
+            ].map(({ icon: Icon, label, value, action, actionLabel }) => (
               <div
                 key={label}
-                className="glass rounded-2xl p-5 flex items-center gap-4 hover:scale-[1.02] transition-all duration-300"
-                style={{ border: `1px solid ${color}20` }}
+                className="notebook-card p-4 flex items-center justify-between gap-3"
               >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
-                  style={{ background: `${color}18`, border: `1px solid ${color}30` }}
-                >
-                  {icon}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    {label}
-                  </p>
-                  <p className="text-white text-sm font-medium truncate" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {value}
-                  </p>
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center bg-neutral-900 text-white dark:bg-white dark:text-black flex-shrink-0"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider font-mono">
+                      {label}
+                    </p>
+                    <p className="text-neutral-900 dark:text-neutral-100 text-xs font-bold font-mono truncate">
+                      {value}
+                    </p>
+                  </div>
                 </div>
                 {action && (
                   <button
                     onClick={action}
-                    className="flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all hover:scale-105"
-                    style={{
-                      background: `${color}20`,
-                      color,
-                      border: `1px solid ${color}30`,
-                      fontFamily: 'Manrope, sans-serif',
-                    }}
+                    className="btn-ink-secondary px-3 py-1.5 rounded-lg text-xs font-mono flex-shrink-0"
                   >
-                    {actionLabel}
+                    {copied ? <Check className="w-3.5 h-3.5" /> : actionLabel}
                   </button>
                 )}
               </div>
             ))}
 
             {/* Social links */}
-            <div className="glass rounded-2xl p-5">
-              <p className="text-xs text-gray-500 uppercase tracking-wide mb-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                Connect with me
+            <div className="notebook-card p-5">
+              <p className="text-xs text-neutral-500 font-bold uppercase tracking-wider mb-4 font-mono">
+                Connect Directly
               </p>
               <div className="flex gap-4">
                 {[
-                  { icon: <GitHubIcon />,   href: personalInfo.github,   label: 'GitHub',   color: '#fff'     },
-                  { icon: <LinkedInIcon />, href: personalInfo.linkedin, label: 'LinkedIn', color: '#0077B5' },
-                  {
-                    icon: (
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      </svg>
-                    ),
-                    href: `mailto:${personalInfo.email}`,
-                    label: 'Email',
-                    color: '#06B6D4',
-                  },
-                ].map(({ icon, href, label, color }) => (
+                  { icon: <GitHubIcon />,   href: personalInfo.github,   label: 'GitHub' },
+                  { icon: <LinkedInIcon />, href: personalInfo.linkedin, label: 'LinkedIn' },
+                  { icon: <Mail className="w-5 h-5" />, href: `mailto:${personalInfo.email}`, label: 'Email' },
+                ].map(({ icon, href, label }) => (
                   <a
                     key={label}
                     href={href}
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl transition-all duration-300 hover:scale-110"
-                    style={{
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      color,
-                    }}
+                    className="btn-ink-secondary flex-1 flex flex-col items-center gap-1.5 p-3 rounded-xl text-center text-xs"
                     title={label}
                   >
                     {icon}
-                    <span className="text-xs text-gray-400" style={{ fontFamily: 'Inter, sans-serif' }}>{label}</span>
+                    <span className="font-mono text-[10px]">{label}</span>
                   </a>
                 ))}
               </div>
@@ -244,82 +141,79 @@ export default function Contact() {
           </div>
 
           {/* ── Contact Form ───────────────────── */}
-          <div className="lg:col-span-3 reveal-right">
-            <div className="glass rounded-2xl p-6 sm:p-8" style={{ border: '1px solid rgba(59,130,246,0.15)' }}>
-              <h3 className="text-xl font-bold text-white mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Send a Message
+          <div className="lg:col-span-3">
+            <div className="notebook-card p-6 sm:p-8">
+              <h3 className="text-lg font-black text-neutral-900 dark:text-neutral-100 mb-6 uppercase tracking-tight font-mono">
+                Send Inquiry Message
               </h3>
 
-              {/* Success message */}
               {sent && (
                 <div
-                  className="mb-6 p-4 rounded-xl flex items-center gap-3"
-                  style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)' }}
+                  className="mb-6 p-4 rounded-lg border-2 border-neutral-900 dark:border-neutral-100 bg-neutral-100 dark:bg-neutral-800 flex items-center gap-3"
                 >
-                  <span className="text-emerald-400 text-xl">✓</span>
-                  <p className="text-emerald-400 font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    Message sent successfully! I'll get back to you soon.
+                  <Check className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  <p className="text-neutral-900 dark:text-neutral-100 font-mono text-xs font-bold">
+                    Message sent successfully!
                   </p>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <FloatingInput
-                    id="contact-name"
-                    label="Your Name"
-                    value={form.name}
-                    onChange={handleChange('name')}
-                    required
-                  />
-                  <FloatingInput
-                    id="contact-email"
-                    label="Your Email"
-                    type="email"
-                    value={form.email}
-                    onChange={handleChange('email')}
-                    required
-                  />
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-mono font-bold uppercase mb-1.5 text-neutral-700 dark:text-neutral-300">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      value={form.name}
+                      onChange={handleChange('name')}
+                      required
+                      placeholder="John Doe"
+                      className="w-full px-4 py-3 rounded-lg border-2 border-neutral-900 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 text-sm font-mono focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-mono font-bold uppercase mb-1.5 text-neutral-700 dark:text-neutral-300">
+                      Your Email
+                    </label>
+                    <input
+                      type="email"
+                      value={form.email}
+                      onChange={handleChange('email')}
+                      required
+                      placeholder="john@example.com"
+                      className="w-full px-4 py-3 rounded-lg border-2 border-neutral-900 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 text-sm font-mono focus:outline-none"
+                    />
+                  </div>
                 </div>
 
-                <FloatingTextarea
-                  id="contact-message"
-                  label="Your Message"
-                  value={form.message}
-                  onChange={handleChange('message')}
-                  required
-                />
+                <div>
+                  <label className="block text-xs font-mono font-bold uppercase mb-1.5 text-neutral-700 dark:text-neutral-300">
+                    Message
+                  </label>
+                  <textarea
+                    value={form.message}
+                    onChange={handleChange('message')}
+                    required
+                    rows={4}
+                    placeholder="Write your project details or job offer details..."
+                    className="w-full px-4 py-3 rounded-lg border-2 border-neutral-900 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 text-sm font-mono focus:outline-none resize-none"
+                  />
+                </div>
 
                 <button
                   type="submit"
                   disabled={sending}
-                  onClick={addRipple}
-                  className="btn-ripple w-full py-4 rounded-xl text-white font-bold text-base transition-all duration-300 hover:scale-[1.02] hover:shadow-neon-blue disabled:opacity-60 disabled:cursor-not-allowed"
-                  style={{
-                    background: sending ? 'rgba(59,130,246,0.5)' : 'linear-gradient(135deg, #3B82F6, #8B5CF6)',
-                    fontFamily: 'Manrope, sans-serif',
-                  }}
+                  className="btn-ink-primary w-full py-3.5 rounded-xl text-sm font-mono uppercase tracking-wider flex items-center justify-center gap-2"
                 >
-                  {sending ? (
-                    <span className="flex items-center justify-center gap-2">
-                      <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                      </svg>
-                      Sending...
-                    </span>
-                  ) : (
-                    <span className="flex items-center justify-center gap-2">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                      </svg>
-                      Send Message
-                    </span>
-                  )}
+                  <Send className="w-4 h-4" />
+                  {sending ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             </div>
           </div>
+
         </div>
       </div>
     </section>

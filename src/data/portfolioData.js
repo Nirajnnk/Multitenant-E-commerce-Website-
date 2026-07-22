@@ -14,35 +14,35 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/niraj-kadam1150/",
   resumeUrl: "/resume.pdf",
   summary:
-    "Passionate Frontend & Java Full Stack Developer with hands-on experience building scalable web applications using React, JavaScript, Spring Boot, REST APIs, and modern UI technologies. Strong understanding of frontend architecture, responsive design, API integration, and clean coding practices. Passionate about creating beautiful user experiences while writing maintainable production-ready code. Seeking opportunities where I can contribute and grow as a Frontend Engineer.",
+    "I’m a fresher developer who enjoys turning ideas into real web experiences. I work with React, JavaScript, Java, and Spring Boot, and I care about building interfaces that feel clean, useful, and thoughtful. I’m currently looking for a place where I can learn quickly, contribute with honesty, and grow into a strong frontend engineer.",
 };
 
 export const typingRoles = [
   "Frontend Developer",
   "React Developer",
-  "Java Fullstack Developer",
+  "Java Full Stack Learner",
   "Problem Solver",
-  "Open to Opportunities",
+  "Open to Work",
 ];
 
 export const aboutStats = [
-  { label: "CGPA", value: "7.8", icon: "🎓" },
-  { label: "Projects", value: "4+", icon: "🚀" },
-  { label: "Internships", value: "3", icon: "💼" },
-  { label: "Certifications", value: "6+", icon: "🏆" },
+  { label: "CGPA", value: "7.8", iconKey: "GraduationCap" },
+  { label: "Projects", value: "4+", iconKey: "Rocket" },
+  { label: "Internships", value: "3", iconKey: "Briefcase" },
+  { label: "Certifications", value: "6+", iconKey: "Award" },
 ];
 
 export const languages = ["English", "Hindi", "Marathi"];
 
 export const floatingIcons = [
-  { name: "HTML", color: "#E34F26" },
-  { name: "CSS", color: "#264DE4" },
-  { name: "JS", color: "#F7DF1E" },
-  { name: "React", color: "#61DAFB" },
-  { name: "Tailwind", color: "#06B6D4" },
-  { name: "Git", color: "#F05032" },
-  { name: "Spring", color: "#6DB33F" },
-  { name: "Docker", color: "#2496ED" },
+  { name: "HTML", color: "#111111" },
+  { name: "CSS", color: "#111111" },
+  { name: "JS", color: "#111111" },
+  { name: "React", color: "#111111" },
+  { name: "Tailwind", color: "#111111" },
+  { name: "Git", color: "#111111" },
+  { name: "Spring", color: "#111111" },
+  { name: "Docker", color: "#111111" },
 ];
 
 // ============================================================
@@ -51,7 +51,7 @@ export const floatingIcons = [
 export const skillCategories = [
   {
     category: "Frontend",
-    icon: "🎨",
+    iconKey: "Code",
     skills: [
       { name: "HTML5", level: 95 },
       { name: "CSS3", level: 92 },
@@ -63,7 +63,7 @@ export const skillCategories = [
   },
   {
     category: "Backend",
-    icon: "⚙️",
+    iconKey: "Server",
     skills: [
       { name: "Java", level: 85 },
       { name: "Spring Boot", level: 40 },
@@ -74,7 +74,7 @@ export const skillCategories = [
   },
   {
     category: "Database",
-    icon: "🗄️",
+    iconKey: "Database",
     skills: [
       { name: "MySQL", level: 85 },
       { name: "PostgreSQL", level: 82 },
@@ -83,7 +83,7 @@ export const skillCategories = [
   },
   {
     category: "Tools",
-    icon: "🔧",
+    iconKey: "Wrench",
     skills: [
       { name: "Git", level: 88 },
       { name: "GitHub", level: 88 },
@@ -108,7 +108,7 @@ export const experiences = [
     description:
       "Developed custom Java-based backend solutions for clients. Built RESTful APIs, integrated databases, and delivered scalable application architecture tailored to business requirements.",
     skills: ["Java", "Spring Boot", "REST APIs", "MySQL"],
-    color: "#3B82F6",
+    color: "#111111",
   },
   {
     id: 2,
@@ -119,7 +119,7 @@ export const experiences = [
     description:
       "Worked on full-stack web applications using Spring Boot for backend and React for frontend. Gained experience in microservices architecture, API development, JWT authentication, and Docker containerization.",
     skills: ["Java", "Spring Boot", "React", "Docker", "JWT"],
-    color: "#8B5CF6",
+    color: "#111111",
   },
   {
     id: 3,
@@ -130,7 +130,7 @@ export const experiences = [
     description:
       "Completed an intensive Java-focused internship under AICTE, covering core Java concepts, object-oriented programming, data structures, and enterprise application development.",
     skills: ["Java", "OOP", "Data Structures", "Enterprise Java"],
-    color: "#06B6D4",
+    color: "#111111",
   },
 ];
 
@@ -143,52 +143,59 @@ export const projects = [
     title: "Secure Digital Banking & Trading System",
     category: "Fullstack",
     description:
-      "A full-featured digital banking and stock trading platform with user authentication, account management, real-time transaction history, and portfolio tracking. Features JWT-based secure authentication and PostgreSQL for persistent data storage.",
+      "A secure digital banking and trading platform with authentication, transaction history, portfolio tracking, and account management.",
     tech: ["Java", "Spring Boot", "React", "JWT", "PostgreSQL"],
-    github: "https://github.com/Nirajnnk",
+    github: "https://github.com/Nirajnnk/Secure-Digital-Banking-Trading-Core-System.git",
     demo: "#",
-    gradient: "from-blue-600 to-indigo-600",
-    icon: "🏦",
+    iconKey: "Landmark",
   },
   {
     id: 2,
     title: "Farmer Labour & Equipment Management",
     category: "Fullstack",
     description:
-      "An end-to-end management system for agricultural enterprises. Enables booking of farming labour, equipment rental, and tracking of field operations. Containerized with Docker for easy deployment.",
+      "An end-to-end system for agricultural operations that helps manage labour booking, equipment rental, and field activity coordination.",
     tech: ["Spring Boot", "React", "Docker", "MySQL"],
-    github: "https://github.com/Nirajnnk",
+    github: "https://github.com/Nirajnnk/FarmConnect.git",
     demo: "#",
-    gradient: "from-emerald-500 to-teal-600",
-    icon: "🌾",
+    iconKey: "Sprout",
   },
   {
     id: 3,
     title: "Training Management System",
     category: "Microservices",
     description:
-      "Enterprise-grade training platform built using microservices architecture. Supports course management, batch assignment, trainer allocation, progress tracking, and reporting with secure JWT authentication.",
+      "An enterprise training platform for course administration, batch assignment, trainer allocation, and progress reporting with secure authentication.",
     tech: ["Microservices", "React", "Spring Boot", "Docker", "JWT"],
-    github: "https://github.com/Nirajnnk",
+    github: "https://github.com/Nirajnnk/Training-institute-application.git",
     demo: "#",
-    gradient: "from-violet-600 to-purple-700",
-    icon: "📚",
+    iconKey: "BookOpen",
   },
   {
     id: 4,
     title: "Broken Tiles AI Game",
     category: "AI/Desktop",
     description:
-      "A Java Swing-based puzzle game where an AI agent solves the broken tiles (sliding puzzle) using intelligent search algorithms (BFS/A*). Features interactive gameplay with animated tile movements and score tracking.",
+      "A Java Swing-based puzzle game where an AI agent solves the broken tiles sliding puzzle using intelligent search algorithms.",
     tech: ["Java", "Java Swing", "AI Logic", "Algorithms"],
-    github: "https://github.com/Nirajnnk",
+    github: "https://github.com/Nirajnnk/Broken_tiles.git",
     demo: "#",
-    gradient: "from-orange-500 to-rose-600",
-    icon: "🤖",
+    iconKey: "Cpu",
+  },
+  {
+    id: 5,
+    title: "Multitenant E-commerce Website",
+    category: "Frontend",
+    description:
+      "A modern multitenant storefront with responsive product browsing and a polished shopping experience.\nBuilt with HTML, CSS, Tailwind CSS, Vite, and React for fast, lightweight performance.",
+    tech: ["HTML", "CSS", "Tailwind CSS", "Vite", "React"],
+    github: "https://github.com/Nirajnnk/Multitenant-E-commerce-Website-.git",
+    demo: "#",
+    iconKey: "ShoppingCart",
   },
 ];
 
-export const projectCategories = ["All", "Fullstack", "Microservices", "AI/Desktop"];
+export const projectCategories = ["All", "Fullstack", "Frontend", "Microservices", "AI/Desktop"];
 
 // ============================================================
 // Education
@@ -200,8 +207,8 @@ export const education = [
     institution: "Ashokrao Mane Group Of Institution",
     period: "2021 - 2025",
     grade: "CGPA: 7.8",
-    icon: "🎓",
-    color: "#3B82F6",
+    iconKey: "GraduationCap",
+    color: "#111111",
     description: "Focused on software engineering, data structures, algorithms, databases, and modern web technologies.",
   },
   {
@@ -210,8 +217,8 @@ export const education = [
     institution: "Maharashtra State Board",
     period: "2019 - 2021",
     grade: "Merit Student",
-    icon: "📚",
-    color: "#8B5CF6",
+    iconKey: "BookOpen",
+    color: "#111111",
     description: "Science stream with Computer Science and Mathematics.",
   },
   {
@@ -220,8 +227,8 @@ export const education = [
     institution: "Maharashtra State Board",
     period: "2019",
     grade: "Distinction",
-    icon: "🏫",
-    color: "#06B6D4",
+    iconKey: "School",
+    color: "#111111",
     description: "Completed secondary education with distinction.",
   },
 ];
@@ -235,8 +242,8 @@ export const certificates = [
     title: "AICTE Full Stack Development",
     issuer: "AICTE",
     year: "2023",
-    icon: "🏛️",
-    color: "#3B82F6",
+    iconKey: "Award",
+    color: "#111111",
     description: "Government-accredited full-stack development certification covering Java, Spring Boot, and React.",
   },
   {
@@ -244,8 +251,8 @@ export const certificates = [
     title: "Infosys Java Programming",
     issuer: "Infosys Springboard",
     year: "2023",
-    icon: "💡",
-    color: "#8B5CF6",
+    iconKey: "Code",
+    color: "#111111",
     description: "Advanced Java programming concepts, OOP principles, and enterprise application development.",
   },
   {
@@ -253,8 +260,8 @@ export const certificates = [
     title: "NPTEL Database Management",
     issuer: "NPTEL (IIT)",
     year: "2023",
-    icon: "🗄️",
-    color: "#06B6D4",
+    iconKey: "Database",
+    color: "#111111",
     description: "Comprehensive DBMS coursework from IIT covering relational databases, SQL, and normalization.",
   },
   {
@@ -262,8 +269,8 @@ export const certificates = [
     title: "Cyber Security Fundamentals",
     issuer: "Cybersecurity Authority",
     year: "2024",
-    icon: "🔐",
-    color: "#10B981",
+    iconKey: "Lock",
+    color: "#111111",
     description: "Fundamentals of cybersecurity, threat modeling, secure coding, and network security.",
   },
   {
@@ -271,8 +278,8 @@ export const certificates = [
     title: "MKCL C Programming",
     issuer: "MKCL",
     year: "2022",
-    icon: "⚡",
-    color: "#F59E0B",
+    iconKey: "Zap",
+    color: "#111111",
     description: "Structured programming in C language, memory management, and algorithm implementation.",
   },
   {
@@ -280,8 +287,8 @@ export const certificates = [
     title: "MKCL C++ Programming",
     issuer: "MKCL",
     year: "2022",
-    icon: "🔷",
-    color: "#EF4444",
+    iconKey: "Terminal",
+    color: "#111111",
     description: "Object-oriented programming in C++, templates, STL, and advanced programming concepts.",
   },
 ];
